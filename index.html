@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TAREA-2 — Calculadora</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background:#f7f7f7; color:#222; }
+    h1 { margin-bottom: 12px; }
+    .campo { margin-bottom: 10px; display:flex; gap:8px; align-items:center; }
+    input[type="number"] {
+      padding:8px 10px; border:1px solid #ccc; border-radius:4px; width:160px;
+      box-sizing:border-box;
+    }
+    .botones { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+    button {
+      padding:8px 12px; border: none; background:#0078d4; color:#fff; border-radius:4px;
+      cursor:pointer; font-weight:600;
+    }
+    button.secondary { background:#555; }
+    button:active { transform:translateY(1px); }
+    #resultado {
+      margin-top:14px; padding:10px; background:#fff; border:1px solid #e0e0e0;
+      border-radius:4px; min-height:28px;
+    }
+    .error { color:#c00; font-weight:600; }
+  </style>
+</head>
+<body>
+  <h1>TAREA-2</h1>
+
+  <form id="calc" onsubmit="return false;">
+    <div class="campo">
+      <label for="a">Número A:</label>
+      <input id="a" type="number" step="any" placeholder="Ingrese un número">
+    </div>
+
+    <div class="campo">
+      <label for="b">Número B:</label>
+      <input id="b" type="number" step="any" placeholder="Ingrese un número">
+    </div>
+
+    <div class="botones">
+      <button type="button" onclick="operar('sumar')">Sumar</button>
+      <button type="button" onclick="operar('restar')" class="secondary">Restar</button>
+      <button type="button" onclick="operar('multiplicar')">Multiplicar</button>
+      <button type="button" onclick="operar('dividir')" class="secondary">Dividir</button>
+    </div>
+  </form>
+
+  <p id="resultado">Resultado: —</p>
+
+  <script>
+    // Funciones solicitadas
+    function sumar(a, b) { return a + b; }
+    function restar(a, b) { return a - b; }
+    function multiplicar(a, b) { return a * b; }
+    function dividir(a, b) {
+      if (b === 0) throw new Error('División por cero');
+      return a / b;
+    }
+
+    function operar(op) {
+      const elA = document.getElementById('a');
+      const elB = document.getElementById('b');
+      const out = document.getElementById('resultado');
+
+      const a = parseFloat(elA.value);
+      const b = parseFloat(elB.value);
+
+      if (isNaN(a) || isNaN(b)) {
+        out.innerHTML = '<span class="error">Ingrese ambos números válidos.</span>';
+        return;
+      }
+
+      try {
+        let r;
+        switch (op) {
+          case 'sumar': r = sumar(a, b); break;
+          case 'restar': r = restar(a, b); break;
+          case 'multiplicar': r = multiplicar(a, b); break;
+          case 'dividir': r = dividir(a, b); break;
+          default: r = NaN;
+        }
+        // Mostrar resultado con hasta 10 decimales si es necesario
+        const texto = (typeof r === 'number' && isFinite(r)) ? Number.parseFloat(r.toFixed(10)).toString() : r;
+        out.textContent = 'Resultado: ' + texto;
+      } catch (err) {
+        out.innerHTML = '<span class="error">' + err.message + '</span>';
+      }
+    }
+  </script>
+</body>
+</html>
